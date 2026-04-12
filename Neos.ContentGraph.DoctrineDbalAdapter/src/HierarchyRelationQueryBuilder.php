@@ -10,7 +10,7 @@ namespace Neos\ContentGraph\DoctrineDbalAdapter;
 final readonly class HierarchyRelationQueryBuilder
 {
     public function __construct(
-        public ContentGraphTableNames $tableNames
+        private ContentGraphTableNames $tableNames
     ) {
     }
 

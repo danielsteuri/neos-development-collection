@@ -50,6 +50,21 @@ final readonly class ContentStreamDbIds
         return $this->max;
     }
 
+    public function commonForkPoint(ContentStreamDbIds $other): ?ContentStreamDbId
+    {
+        $intersection = array_intersect_key($this->items, $other->items);
+        if ($intersection === []) {
+            return null;
+        }
+        return $intersection[max(...array_keys($intersection))];
+    }
+
+    public function difference(ContentStreamDbIds $other): ContentStreamDbIds
+    {
+        $difference = array_diff_key($this->items, $other->items);
+        return self::from(...array_values($difference));
+    }
+
     public function equals(ContentStreamDbId $id): bool
     {
         return count($this->items) === 1 && array_key_exists($id->value, $this->items);

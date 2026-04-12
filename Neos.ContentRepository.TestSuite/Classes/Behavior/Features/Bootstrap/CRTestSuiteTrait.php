@@ -54,6 +54,7 @@ trait CRTestSuiteTrait
 
     use CurrentSubgraphTrait;
     use NodeTraversalTrait;
+    use PublishableChangesTrait;
     use ProjectedNodeAggregateTrait;
     use ProjectedNodeTrait;
     use GenericCommandExecutionAndEventPublication;
